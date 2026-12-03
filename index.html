@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ganit Guru — Class 0 to 10 AI Maths</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #f4f7f9;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .duo-btn {
+      transition: all 0.1s ease;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+    }
+    .duo-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 0 0 rgba(0, 0, 0, 0.2);
+    }
+    .duo-green { background-color: #58cc02; box-shadow: 0 4px 0 #46a302; color: white; }
+    .duo-green:active { box-shadow: 0 0 0 #46a302; }
+    .duo-blue { background-color: #1cb0f6; box-shadow: 0 4px 0 #1899d6; color: white; }
+    .duo-blue:active { box-shadow: 0 0 0 #1899d6; }
+    .duo-orange { background-color: #ff9600; box-shadow: 0 4px 0 #cc7800; color: white; }
+    .duo-orange:active { box-shadow: 0 0 0 #cc7800; }
+    .duo-white { background-color: #ffffff; border: 2px solid #e5e5e5; box-shadow: 0 4px 0 #e5e5e5; color: #4b4b4b; }
+    .duo-white:active { box-shadow: 0 0 0 #e5e5e5; }
+    .duo-selected { background-color: #ddf4ff; border: 2px solid #1cb0f6; box-shadow: 0 4px 0 #1cb0f6; color: #1899d6; }
+    @keyframes pop { 0% { transform: scale(0.95); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
+    .animate-pop { animation: pop 0.25s ease-out; }
+  </style>
+</head>
+<body class="text-slate-800 flex justify-center min-h-screen">
+
+  <div id="app" class="w-full max-w-md bg-white min-h-screen shadow-xl flex flex-col relative overflow-hidden">
+
+    <!-- ==================== 1. ONBOARDING SCREEN ==================== -->
+    <div id="screen-onboarding" class="flex-1 flex flex-col p-6 justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-500 bg-sky-50 px-3 py-1 rounded-full">Class 0 – 10 Maths</span>
+          <span id="ob-step-indicator" class="text-xs font-extrabold text-slate-400">Step 1 of 4</span>
+        </div>
+        <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden mb-5">
+          <div id="ob-progress" class="bg-[#58cc02] h-full transition-all duration-300" style="width: 25%"></div>
+        </div>
+
+        <!-- Step 1: Name & Class (0 to 10) -->
+        <div id="ob-step-1" class="animate-pop">
+          <div class="text-4xl mb-2">🦉</div>
+          <h1 class="text-2xl font-black text-slate-800 mb-1">Namaste! Main hoon Ganit Guru</h1>
+          <p class="text-slate-500 text-sm font-semibold mb-4">Apna naam aur Class (0 se 10) chuniye:</p>
+
+          <label class="block text-xs font-extrabold uppercase text-slate-500 mb-1">Tumhara Naam</label>
+          <input id="inp-name" type="text" placeholder="Jaise: Aarav, Priya, Rahul..." class="w-full p-3.5 rounded-2xl border-2 border-slate-200 font-bold text-slate-700 focus:outline-none focus:border-sky-400 mb-4" />
+
+          <label class="block text-xs font-extrabold uppercase text-slate-500 mb-2">Kaunsi Class mein ho? (Class 0 – 10)</label>
+          <div id="class-grid" class="grid grid-cols-3 gap-2"></div>
+        </div>
+
+        <!-- Step 2: Language -->
+        <div id="ob-step-2" class="hidden animate-pop">
+          <div class="text-4xl mb-2">🗣️</div>
+          <h2 class="text-2xl font-black text-slate-800 mb-1">Kis bhasha mein samjhaun?</h2>
+          <p class="text-slate-500 text-sm font-semibold mb-4">Har bhasha mein aasaan example milenge:</p>
+          <div class="grid grid-cols-2 gap-2.5" id="lang-options">
+            <button onclick="selectOption('lang', 'Hinglish', this)" class="duo-btn duo-white p-3.5 rounded-2xl font-extrabold text-left">🇮🇳 Hinglish</button>
+            <button onclick="selectOption('lang', 'Hindi', this)" class="duo-btn duo-white p-3.5 rounded-2xl font-extrabold text-left">अ हिंदी (Hindi)</button>
+            <button onclick="selectOption('lang', 'English', this)" class="duo-btn duo-white p-3.5 rounded-2xl font-extrabold text-left">🔤 English</button>
+            <button onclick="selectOption('lang', 'Assamese', this)" class="duo-btn duo-white p-3.5 rounded-2xl font-extrabold text-left">অ অসমীয়া</button>
+            <button onclick="selectOption('lang', 'Nepali', this)" class="duo-btn duo-white p-3.5 rounded-2xl font-extrabold text-left">🇳🇵 नेपाली</button>
+            <button onclick="selectOption('lang', 'Bengali', this)" class="duo-btn duo-white p-3.5 rounded-2xl font-extrabold text-left">ব বাংলা</button>
+          </div>
+          <input id="inp-custom-lang" type="text" placeholder="Ya apni bhasha likhein (e.g. Marathi, Tamil)..." class="w-full mt-3 p-3 rounded-2xl border-2 border-slate-200 font-bold text-sm focus:outline-none focus:border-sky-400" />
+        </div>
+
+        <!-- Step 3: Comfort Level -->
+        <div id="ob-step-3" class="hidden animate-pop">
+          <div class="text-4xl mb-2">🎯</div>
+          <h2 class="text-2xl font-black text-slate-800 mb-1">Maths abhi kaisa lagta hai?</h2>
+          <p class="text-slate-500 text-sm font-semibold mb-4">Isse hum aapki speed set karenge:</p>
+          <div class="space-y-2.5">
+            <button onclick="selectOption('comfort', 'Beginner', this)" class="duo-btn duo-white w-full p-4 rounded-2xl font-extrabold text-left flex items-center gap-3">
+              <span class="text-2xl">🌱</span>
+              <div><div>Darr lagta hai / Bilkul basic se</div><div class="text-xs text-slate-400 font-bold">Ekdam zero se pyaar se samjhao</div></div>
+            </button>
+            <button onclick="selectOption('comfort', 'Medium', this)" class="duo-btn duo-white w-full p-4 rounded-2xl font-extrabold text-left flex items-center gap-3">
+              <span class="text-2xl">🚀</span>
+              <div><div>Thoda-bahut aata hai</div><div class="text-xs text-slate-400 font-bold">Steps clear karne hain</div></div>
+            </button>
+            <button onclick="selectOption('comfort', 'Pro', this)" class="duo-btn duo-white w-full p-4 rounded-2xl font-extrabold text-left flex items-center gap-3">
+              <span class="text-2xl">⚡</span>
+              <div><div>Achha aata hai!</div><div class="text-xs text-slate-400 font-bold">Jump Test se aage badhna hai</div></div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 4: Learning Mode -->
+        <div id="ob-step-4" class="hidden animate-pop">
+          <div class="text-4xl mb-2">🗺️</div>
+          <h2 class="text-2xl font-black text-slate-800 mb-1">Kaise shuru karna hai?</h2>
+          <p class="text-slate-500 text-sm font-semibold mb-4">Baad mein bhi change kar sakte ho:</p>
+          <div class="space-y-2.5">
+            <button onclick="selectOption('track', 'ClassSyllabus', this)" class="duo-btn duo-white w-full p-4 rounded-2xl font-extrabold text-left flex items-center gap-3">
+              <span class="text-2xl">🏫</span>
+              <div><div>Meri Class ka Syllabus</div><div class="text-xs text-slate-400 font-bold">Selected Class ke chapters step-by-step</div></div>
+            </button>
+            <button onclick="selectOption('track', 'Foundation', this)" class="duo-btn duo-white w-full p-4 rounded-2xl font-extrabold text-left flex items-center gap-3">
+              <span class="text-2xl">🧱</span>
+              <div><div>Zero Foundation (Class 0 – 5)</div><div class="text-xs text-slate-400 font-bold">Ginti, Jod-Ghatav, Pahade, Fractions</div></div>
+            </button>
+            <button onclick="selectOption('track', 'Olympiad', this)" class="duo-btn duo-white w-full p-4 rounded-2xl font-extrabold text-left flex items-center gap-3">
+              <span class="text-2xl">🏆</span>
+              <div><div>Olympiad & Mental Maths</div><div class="text-xs text-slate-400 font-bold">Fast calculation & logic puzzles</div></div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button id="ob-next-btn" onclick="nextOnboardingStep()" class="duo-btn duo-green w-full py-4 rounded-2xl font-black text-lg uppercase tracking-wide mt-4">
+        Aage Badhein →
+      </button>
+    </div>
+
+    <!-- ==================== 2. MAIN DASHBOARD ==================== -->
+    <div id="screen-home" class="hidden flex-1 flex flex-col pb-24">
+      <div class="px-5 py-3.5 border-b-2 border-slate-100 flex items-center justify-between bg-white sticky top-0 z-10">
+        <button onclick="openClassSwitcher()" class="flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl font-extrabold text-xs text-slate-700">
+          <span id="badge-class">Class 5</span> <span>▼</span>
+        </button>
+        <div class="flex items-center gap-3 font-extrabold text-sm">
+          <span class="text-orange-500">🔥 <span id="stat-streak">1</span></span>
+          <span class="text-amber-500">⭐ <span id="stat-xp">0</span> XP</span>
+          <span class="text-rose-500">❤️ <span id="stat-hearts">5</span></span>
+        </div>
+      </div>
+
+      <!-- Greeting & Jump Card -->
+      <div class="p-4">
+        <div class="bg-gradient-to-r from-sky-500 to-indigo-600 rounded-3xl p-4 text-white shadow-md mb-4">
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="text-xs font-bold opacity-90">Namaste, <span id="display-name">Student</span>! (<span id="display-lang">Hinglish</span>)</p>
+              <h2 id="class-banner-title" class="text-lg font-black mt-0.5">Class 5 — Fractions & Decimals</h2>
+            </div>
+            <span class="text-3xl">🦉</span>
+          </div>
+          <div class="mt-3 pt-3 border-t border-white/20 flex items-center justify-between">
+            <span class="text-xs font-bold">Yeh chapter aata hai? Jump karo!</span>
+            <button onclick="startJumpTest()" class="bg-white text-indigo-600 px-3 py-1.5 rounded-xl font-black text-xs shadow active:scale-95">
+              ⚡ Jump Test
+            </button>
+          </div>
+        </div>
+
+        <!-- Learning Path Nodes -->
+        <div id="levels-container" class="flex flex-col items-center space-y-5 py-2"></div>
+      </div>
+    </div>
+
+    <!-- ==================== 3. INTERACTIVE LESSON SCREEN ==================== -->
+    <div id="screen-lesson" class="hidden flex-1 flex flex-col justify-between p-5 bg-white">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <button onclick="exitToHome()" class="text-slate-400 font-black text-xl px-2">✕</button>
+          <div class="flex-1 bg-slate-200 h-3 rounded-full overflow-hidden">
+            <div id="lesson-progress" class="bg-[#58cc02] h-full transition-all duration-300" style="width: 33%"></div>
+          </div>
+          <button onclick="toggleGuideModal(true)" class="bg-amber-100 text-amber-800 border border-amber-300 px-3 py-1.5 rounded-xl font-extrabold text-xs flex items-center gap-1 active:scale-95">
+            💡 Samajh Nahi Aaya?
+          </button>
+        </div>
+
+        <div id="lesson-card" class="animate-pop">
+          <span id="lesson-tag" class="text-xs font-extrabold uppercase text-sky-500 bg-sky-50 px-3 py-1 rounded-full">Concept Card</span>
+          <h2 id="lesson-title" class="text-xl font-black text-slate-800 mt-3 mb-2"></h2>
+          <div id="lesson-visual" class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 my-3 text-center"></div>
+          <p id="lesson-explain" class="text-slate-600 font-bold text-sm leading-relaxed"></p>
+          <div id="lesson-options" class="mt-4 space-y-2.5"></div>
+        </div>
+      </div>
+
+      <div id="lesson-feedback" class="hidden p-4 rounded-2xl mb-3 font-extrabold text-sm"></div>
+      <button id="lesson-next-btn" onclick="nextLessonStep()" class="duo-btn duo-green w-full py-4 rounded-2xl font-black text-base uppercase">
+        Samajh Gaya, Aage Badho →
+      </button>
+    </div>
+
+    <!-- ==================== 4. 7-QUESTION LEVEL EXAM SCREEN ==================== -->
+    <div id="screen-exam" class="hidden flex-1 flex flex-col justify-between p-5 bg-white">
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <button onclick="exitToHome()" class="text-slate-400 font-black text-lg">✕</button>
+          <span id="exam-badge" class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full font-black text-xs">📝 Level Exam • Q 1/7</span>
+          <button onclick="toggleGuideModal(true)" class="bg-amber-100 text-amber-800 px-2.5 py-1 rounded-xl font-extrabold text-xs">💡 Hint</button>
+        </div>
+
+        <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden mb-5">
+          <div id="exam-progress" class="bg-purple-500 h-full transition-all duration-300" style="width: 14%"></div>
+        </div>
+
+        <div id="exam-hard-banner" class="hidden bg-gradient-to-r from-amber-500 to-orange-500 text-white p-3 rounded-2xl mb-3 font-black text-xs flex items-center gap-2">
+          <span class="text-xl">👑</span>
+          <div>FINAL CHALLENGE QUESTION (Question 7/7) — Thoda dimaag lagao!</div>
+        </div>
+
+        <h3 id="exam-question" class="text-lg font-black text-slate-800 mb-4 leading-snug"></h3>
+        <div id="exam-options" class="space-y-2.5"></div>
+      </div>
+
+      <div id="exam-feedback" class="hidden p-3.5 rounded-2xl font-bold text-xs mb-2"></div>
+      <button id="exam-action-btn" onclick="handleExamAction()" class="duo-btn duo-blue w-full py-4 rounded-2xl font-black text-base uppercase">
+        Answer Check Karo
+      </button>
+    </div>
+
+    <!-- ==================== 5. AI TEACHER (LOCKED FOR LAUNCH) ==================== -->
+    <div id="screen-ai-locked" class="hidden flex-1 flex flex-col items-center justify-center p-6 text-center pb-24">
+      <div class="w-24 h-24 bg-indigo-50 rounded-full flex items-center justify-center text-5xl mb-4 border-4 border-indigo-100 relative">
+        🤖
+        <span class="absolute -bottom-1 -right-1 bg-amber-400 text-slate-900 text-xs font-black px-2.5 py-0.5 rounded-full shadow">🔒 LOCKED</span>
+      </div>
+      <h2 class="text-2xl font-black text-slate-800 mb-2">Personal AI Maths Guru</h2>
+      <p class="text-slate-500 font-bold text-sm leading-relaxed mb-5">
+        Yeh section abhi <strong>Public Launch</strong> ke baad unlock hoga! Ismein aap koi bhi Maths ka sawal photo khinch kar ya apni bhasha mein pooch sakenge.
+      </p>
+      <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 w-full text-left space-y-2 mb-6">
+        <div class="text-xs font-black text-indigo-600 uppercase">Unlock Hone Par Milega:</div>
+        <div class="text-xs font-bold text-slate-600">✅ Class 0 se 10 tak kisi bhi sawal ka step-by-step hal</div>
+        <div class="text-xs font-bold text-slate-600">✅ Hinglish, Hindi, Assamese, Nepali mein voice explanation</div>
+        <div class="text-xs font-bold text-slate-600">✅ Exam se pehle personal weak-topic practice</div>
+      </div>
+      <button onclick="switchTab('home')" class="duo-btn duo-green w-full py-3.5 rounded-2xl font-black text-sm uppercase">
+        Abhi Lessons Padhein →
+      </button>
+    </div>
+
+    <!-- ==================== IN-LESSON STEP-BY-STEP GUIDE MODAL ==================== -->
+    <div id="guide-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-end justify-center">
+      <div class="bg-white w-full max-w-md rounded-t-3xl p-6 animate-pop">
+        <div class="flex justify-between items-center mb-3">
+          <span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full font-black text-xs">🦉 Ganit Guru Guide</span>
+          <button onclick="toggleGuideModal(false)" class="text-slate-400 font-black text-xl">✕</button>
+        </div>
+        <h3 class="text-lg font-black text-slate-800 mb-2">Confusion door karte hain!</h3>
+        <div id="guide-content" class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 text-sm font-bold text-slate-700 space-y-2 mb-4"></div>
+        <button onclick="toggleGuideModal(false)" class="duo-btn duo-orange w-full py-3.5 rounded-2xl font-black text-sm uppercase">
+          Ab Samajh Aa Gaya! 👍
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== CLASS SWITCHER MODAL (CLASS 0 TO 10) ==================== -->
+    <div id="class-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-end justify-center">
+      <div class="bg-white w-full max-w-md rounded-t-3xl p-6 animate-pop">
+        <div class="flex justify-between items-center mb-3">
+          <span class="font-black text-base text-slate-800">Class Badlein (Class 0 – 10)</span>
+          <button onclick="closeClassSwitcher()" class="text-slate-400 font-black text-xl">✕</button>
+        </div>
+        <div id="modal-class-grid" class="grid grid-cols-3 gap-2 mb-3"></div>
+      </div>
+    </div>
+
+    <!-- ==================== BOTTOM NAVIGATION BAR ==================== -->
+    <div id="bottom-nav" class="hidden fixed bottom-0 w-full max-w
+      
